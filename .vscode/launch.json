@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run local audit demo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/demo/run_demo.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}
