@@ -1,6 +1,6 @@
 # ih_audit_framework
 
-Starter repository for a stage-level ETL audit framework. This setup branch adds a local Python package, synthetic demo, tests, VS Code workspace settings, and CI starter. The local writer prints JSON lines; production CloudWatch, Redshift, and S3 writers are not implemented here yet.
+Starter repository for a stage-level ETL audit framework. This setup branch adds a local Python package, synthetic demo, tests, and VS Code workspace settings. The local writer prints JSON lines; production CloudWatch, Redshift, and S3 writers are not implemented yet.
 
 DynamoDB is intentionally excluded. Do not commit credentials, AWS keys, Terraform state, or customer data.
 
@@ -28,13 +28,13 @@ python demo/run_demo.py
 
 In VS Code, choose `.venv` as the Python interpreter and use **Run and Debug → Run local audit demo**.
 
+## GitHub Actions
+
+The repository includes a workflow template at `docs/github-actions-test.yml.example`. To enable it locally, copy it to `.github/workflows/test.yml` and commit that file. The GitHub integration used for this setup was not authorized to write under `.github/workflows`; the template runs tests, Python compilation, and the synthetic demo with read-only permissions and no AWS credentials.
+
 ## Starter behavior
 
 `StageAudit` writes a START and terminal END JSON event around a stage, accepts safe count metrics, and re-raises stage failures. It intentionally omits exception text because errors may include PII or secrets. The current sink is local stdout only; it is not an AWS integration.
-
-## GitHub workflow
-
-The intended pull-request workflow runs unit tests, Python compilation, and the synthetic demo with read-only repository permissions and no AWS credentials. Add `.github/workflows/test.yml` after the GitHub integration is authorized to write workflow files. AWS deployment should be a separate reviewed workflow using an approved role; never store long-lived AWS credentials in GitHub secrets.
 
 ## Next implementation milestones
 
